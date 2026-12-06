@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import Link from "next/link";
 import { agents, toTelHref } from "@/data/agents";
 import { initials } from "@/data/site";
 
 
-export const metadata: Metadata = {
-  title: "Agents",
+export const metadata: Metadata = pageMetadata("/agents", {
+  title: "Our Agents",
   description:
-    "Agents with John Savoretti Realty.",
-};
+    "Meet the John Savoretti Realty agents serving Nassau and Suffolk counties from the Franklin Square and Smithtown offices.",
+});
 
 export default function AgentsPage() {
 
   return (
     <section id="agents" className="bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-28">
+      <div className="mx-auto max-w-6xl section-y px-4 sm:px-6">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-brass-deep">
