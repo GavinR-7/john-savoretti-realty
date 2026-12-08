@@ -56,3 +56,12 @@ keys are compiled into the bundle, so a key change requires a new build. Add
 the exact preview hostname to the widget before testing that preview; do not
 disable hostname checks. No account changes, real sends, merges or production
 deployments were performed for this task.
+
+## T-2365 review fixes (from the T-2363 review of #6)
+
+- Turnstile stays fail-closed: with the keys unset, `/api/lead` returns 503 by design. This is deliberate and has no preview bypass.
+- For Preview, set Cloudflare's published Turnstile test keys in the Preview environment only (`NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`), so the form can be exercised in a preview. Whether the test keys satisfy the server's hostname and action check is not verified here; check it on the first preview. Real keys go in Production only.
+- The real widget must be the Invisible type, with the production and preview hostnames on its allowlist.
+- `package-lock.json`: trimmed the six `@tailwindcss/oxide-wasm32-wasi` nested optional entries (regeneration noise). The diff against `launch-prep` is now only the zod direct dependency, the zod 4.6.7 bump and the nested zod 4.1.11 for `@vercel/cli-config`.
+- `.env.example`: `LEADS_TO_EMAIL` corrected to `LEAD_TO_EMAIL`, the name the route reads.
+- No env changes were made and nothing was merged.
