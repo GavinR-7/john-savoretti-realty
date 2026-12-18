@@ -65,3 +65,13 @@ deployments were performed for this task.
 - `package-lock.json`: trimmed the six `@tailwindcss/oxide-wasm32-wasi` nested optional entries (regeneration noise). The diff against `launch-prep` is now only the zod direct dependency, the zod 4.6.7 bump and the nested zod 4.1.11 for `@vercel/cli-config`.
 - `.env.example`: `LEADS_TO_EMAIL` corrected to `LEAD_TO_EMAIL`, the name the route reads.
 - No env changes were made and nothing was merged.
+
+## Error page for a failed route (app/error.tsx), 2026-12-18
+
+Found by building the launch branch with the database unreachable: the home page, /buy, /rentals, /commercial and every area page read listings while rendering and had nothing to catch a failure, so a database outage (or a wrong `DATABASE_URL`) showed Next's bare "Application error" page with no phone number. `app/error.tsx` now shows both office numbers and a "Try again" button inside the normal header and footer.
+
+- It makes no promise about when listings return and no claim about office hours.
+- It only logs the error digest, which matches the server log. No error text reaches the page.
+- The response status is still 500, which is correct: search engines should not index the fallback.
+- Not done here: letting the home page render its other sections when only listings fail. That needs a decision on what the hero shows with no listings.
+- Checked with a production build and a placeholder database address at 360, 390, 430 and 1280 px: fallback renders with header, footer, two phone links and the retry button, no sideways overflow; /agents, an agent page and /privacy still return 200. Fonts were mocked for the local build (the same faces from npm), so no Lighthouse numbers are quoted from it.
