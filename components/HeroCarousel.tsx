@@ -109,6 +109,9 @@ export default function HeroCarousel({ listings }: { listings: Listing[] }) {
                   MLS #{listing.mls}
                   {listing.listOfficeName && ` · Listing courtesy of ${listing.listOfficeName}`}
                 </p>
+                {listing.status === "Coming soon" && listing.onMarketDate && (
+                  <p className="text-[11px] text-mist">On market {listing.onMarketDate}</p>
+                )}
               </div>
             </Link>
           ))}
